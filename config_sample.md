@@ -1,4 +1,4 @@
-This document is a reference for options available in the moonraker-telegram-bot
+This document is a reference for configuration options available in the moonraker-telegram-bot
 
 The descriptions in this document are formatted so that it is possible to cut-and-paste them into a printer config file. See the installation document for information on setting up the bot and setting
 up an initial config file.

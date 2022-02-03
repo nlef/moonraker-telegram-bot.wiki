@@ -1,5 +1,8 @@
+  
+# Moonraker-telegram-bot wiki
 [[img/overview.png]]
-
+  
+### Table of contents
 1. [Features](#features)  
 2. [Sample commands](#sample-commands-available)  
 3. [Installation](#installation)  
@@ -20,8 +23,10 @@
 ## Sample commands available
 
 This is a basic overview of different commands available "out of the box" after installation.
-To get an indepth overview over available functionality you can check out the [config_sample](docs/config_sample.md).  
+To get an indepth overview over available functionality you can check out the [configuration sample](config_sample.md) page.  
+To get a better understanding on how to do useful stuff with the bot, see the [page on klipper interaction](interacting_with_klipper.md) and for ideas on usage check out the [macro](macro_sample.md) page.
 Commands can be entered directly in chat, suggested by telegram hightlightning or placed as buttons.
+
 
 ```
 	/status			- get the status (printing, paused, error) of the printer
