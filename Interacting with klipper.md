@@ -6,6 +6,12 @@ This document is a reference for available interactions between klipper and moon
 # Interacting with klipper
 The commands in this document are formatted so that it is possible to cut-and-paste them into the console or into your macros.
 
+### Table of contents
+- [G-Codes and Macros](https://github.com/nlef/moonraker-telegram-bot/wiki/Interacting-with-klipper#running-macros-from-the-chat-window)
+- [Custom timelapsing](https://github.com/nlef/moonraker-telegram-bot/wiki/Interacting-with-klipper#controlling-timelapse-parameters-via-gcode)
+- [Send chat messages from klipper](https://github.com/nlef/moonraker-telegram-bot/wiki/Interacting-with-klipper#send-custom-notifications-to-the-bot)
+- [Runtime bot configuration](https://github.com/nlef/moonraker-telegram-bot/wiki/Interacting-with-klipper#runtime-lapse-and-notification-setting)
+
 
 
 ## Running macros from the chat window

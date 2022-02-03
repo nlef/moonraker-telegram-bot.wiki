@@ -5,6 +5,13 @@ up an initial config file.
 
 # Sample bot configuration
 
+### Table of contents
+- [Basic parameters](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#bot)
+- [Camera settings](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#camera)
+- [Print notifications](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#progress_notification)
+- [Timelapsing](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#progress_notification)
+- [Telegram UI](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#progress_notification)
+
 ## [bot]
 
 Configuration of the main bot parameters
@@ -21,6 +28,7 @@ bot_token: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 chat_id: xxxxxxxxx
 #	This is the ID of the chat, where the bot is supposed to be able to send updates to. 
 #api_url: https://api.telegram.org/bot
+#   If you need it, you can specify a custom url for the telegram API.
 #socks_proxy: 192.168.0.22:1080
 #	If needed, you can configure the bot to use a socks5 proxy. 
 #user: root
@@ -74,6 +82,8 @@ host: http://localhost:8080/?action=stream
 #	This is the length in seconds of the video, which is sent when requested with /video command. 
 #	Default length of a video is 5 seconds
 #video_buffer_size: 2
+#   On most single-board computers the renderer does not manage to capture and process frames fast enough for a video.
+#   If you are getting shorter videos than you requested in video_duration and have free RAM, you can increse this value.
 #light_control_timeout: 0
 #	When the bot toggles lights to take a picture, or record a video, most cameras need a couple of seconds to adjust to 
 #	the transition between full darkness and full brightness. This option tells the bot to wait n seconds, before
