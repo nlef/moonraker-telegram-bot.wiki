@@ -1,2 +1,43 @@
 Wiki Test - how does it work?  
 [[folder_test/Screenshot 2022-02-02 082234.png]]
+
+
+
+- Printing progress notifications at custom intervals with pictures from a webstream/webcam
+- Light control for pictures and videos, confiugurable delay for camera adjustment
+- Configurable timelapsing (https://youtu.be/gzbzW7Vv2cs)
+- Configurable keyboard for easy control without command typing in the bot
+- Macro/gcode execution via the bot chat
+- Moonraker power device control for PSU/MCU
+- Sampling of photos/videos on request at any time
+- Pause, Cancel, Resume
+- Emergency stop
+
+
+## Sample commands available:
+
+This is a basic overview of different commands available "out of the box" after installation.
+To get an indepth overview over available functionality you can check out the [config_sample](docs/config_sample.md).  
+Commands can be entered directly in chat, suggested by telegram hightlightning or placed as buttons.
+
+```
+	/status			- get the status (printing, paused, error) of the printer
+	/pause			- pause the current print
+	/resume			- resume the current print
+	/cancel			- cancel the current print
+	/files			- List available G-code files for printing
+	/macros			- list all available non-hidden macros
+	/gcode %gcode%		- run any gcode command, spaces are supported
+	/photo 			- capture a picture from the webstream/webcam
+	/video 			- capture a video from the webstream/webcam
+	/power			- turn off a specified moonraker power device
+	/light			- toggle a specified moonraker power device
+	/emergency		- run an emergency stop
+	/bot_restart		- Restart the bot to apply config changes
+	/shutdown		- Shut down the host system
+	/%macro_name%		- Run any macro available on your system.
+```
+
+## Installation, configuration and updating
+
+Please refer to the [installation instructions](docs/installation.md).
