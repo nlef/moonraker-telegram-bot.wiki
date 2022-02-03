@@ -1,5 +1,8 @@
-1. [Overview](home.md)
-2. [Installation](installation.md)
-3. [Sample config](config_sample.md)
-4. [Interacting with klipper](interacting_with_klipper.md)
-5. [Ideas for macros](macro_sample.md)
+1. [Overview](https://github.com/nlef/moonraker-telegram-bot/wiki)
+2. [Installation](https://github.com/nlef/moonraker-telegram-bot/wiki/installation)
+3. [Sample config](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config)
+  1. Test
+  2.Test 2
+  3. Test 228
+4. [Interacting with klipper](https://github.com/nlef/moonraker-telegram-bot/wiki/Interacting-with-klipper)
+5. [Ideas for macros](https://github.com/nlef/moonraker-telegram-bot/wiki/Ideas-for-macros)
