@@ -69,15 +69,3 @@ Parameters for the timelapse give you the option to control settings similarly t
 Parameters for the notifications give you the option to control settings similarly to the [[progress_notification]](config_sample.md#progress_notification) config section:  
 `RESPOND PREFIX=set_notify_params MSG="percent=5 height=0.24 time=65"`  
 This run-time setting behaves similarly to klipper - the requested parameters remain consistent until the next restart of the bot.
-
-## Macro for storing finished timelapse variables
-```
-# lapse_video_size, lapse_path, lapse_filename
-[gcode_macro bot_data]
-variable_lapse_video_size: 0
-variable_lapse_filename: 'None'
-variable_lapse_path: 'None'
-gcode:
-    M118 Setting bot lapse variables
-```
-```

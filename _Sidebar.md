@@ -1,8 +1,14 @@
 1. [Overview](https://github.com/nlef/moonraker-telegram-bot/wiki)
 2. [Installation](https://github.com/nlef/moonraker-telegram-bot/wiki/installation)
 3. [Sample config](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config)
-   - Test
-   - Test
-   - Test 3
+   - [Basic parameters](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#bot)
+   - [Camera settings](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#camera)
+   - [Print notifications](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#progress_notification)
+   - [Timelapsing](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#progress_notification)
+   - [Telegram UI](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#progress_notification)
 4. [Interacting with klipper](https://github.com/nlef/moonraker-telegram-bot/wiki/Interacting-with-klipper)
+   - [G-Codes and Macros](https://github.com/nlef/moonraker-telegram-bot/wiki/Interacting-with-klipper#running-macros-from-the-chat-window)
+   - [Custom timelapsing](https://github.com/nlef/moonraker-telegram-bot/wiki/Interacting-with-klipper#controlling-timelapse-parameters-via-gcode)
+   - [Send chat messages from klipper](https://github.com/nlef/moonraker-telegram-bot/wiki/Interacting-with-klipper#send-custom-notifications-to-the-bot)
+   - [Runtime bot configuration](https://github.com/nlef/moonraker-telegram-bot/wiki/Interacting-with-klipper#runtime-lapse-and-notification-setting)
 5. [Ideas for macros](https://github.com/nlef/moonraker-telegram-bot/wiki/Ideas-for-macros)
