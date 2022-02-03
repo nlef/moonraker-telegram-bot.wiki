@@ -1,8 +1,11 @@
-Wiki Test - how does it work?  
-[[folder_test/Screenshot 2022-02-02 082234.png]]
+[[img/overview.png]]
+
+1. [Features](#features)  
+2. [Sample commands](#sample-commands-available)  
+3. [Installation](#installation)  
 
 
-
+## Features
 - Printing progress notifications at custom intervals with pictures from a webstream/webcam
 - Light control for pictures and videos, confiugurable delay for camera adjustment
 - Configurable timelapsing (https://youtu.be/gzbzW7Vv2cs)
@@ -14,7 +17,7 @@ Wiki Test - how does it work?
 - Emergency stop
 
 
-## Sample commands available:
+## Sample commands available
 
 This is a basic overview of different commands available "out of the box" after installation.
 To get an indepth overview over available functionality you can check out the [config_sample](docs/config_sample.md).  
@@ -38,6 +41,6 @@ Commands can be entered directly in chat, suggested by telegram hightlightning o
 	/%macro_name%		- Run any macro available on your system.
 ```
 
-## Installation, configuration and updating
+## Installation
 
 Please refer to the [installation instructions](docs/installation.md).
