@@ -1,5 +1,5 @@
 1. [Overview](home.md)
 2. [Installation](installation.md)
 3. [Sample config](config_sample.md)
-4. Interacting with klipper(interacting_with_klipper.md)
+4. [Interacting with klipper](interacting_with_klipper.md)
 5. [Ideas for macros](macro_sample.md)
