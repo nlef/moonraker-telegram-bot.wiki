@@ -75,8 +75,8 @@ gcode:
 You can then if you need later on access video parameters after its built and done with klipper macros. This might be useful for different automatisations.
 
 ### Step 5: Additional features 
-To enable the more advanced functions, you should check out the [config_sample](config_sample.md) document. It contains a description of the new fresh functions available in the latest version of the bot, and how to use them.
+To enable the more advanced functions, you should check out the [sample config](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config) page. It contains a description of the new fresh functions available in the latest version of the bot, and how to use them.
 
-Another good place to get information from are the [interacting with klipper](interacting_with_klipper.md) and [macro_sample](macro_sample.md) files. They describe different ways and ideas how to use the bot together with klipper to get the maximum usability out of both.
+Another good place to get information from are the [interacting with klipper](https://github.com/nlef/moonraker-telegram-bot/wiki/Interacting-with-klipper) and [ideas for macros](https://github.com/nlef/moonraker-telegram-bot/wiki/Ideas-for-macros) files. They describe different ways and ideas how to use the bot together with klipper to get the maximum usability out of both.
 
 If you have suggestions on usage scenarios, don't hesitate to drop us an issue with your usage example, we would love to see it and describe it in the documentation.
