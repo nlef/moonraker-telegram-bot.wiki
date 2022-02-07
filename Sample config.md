@@ -230,6 +230,7 @@ This section is responsible for different ui settings of the bot in telegram. Mo
 #	This controls the content of the status message. You can choose to delete specific information not relevant to you.
 #	Most of those parameters are self-explanatory. m117_status leaves a line to display text from the M117 gcode.
 #	tgnotify_status is used to display custom information by sending the corresponding G-Code command, refer to interacting_with_klipper.md
+#	last_updated_time displays the time, when the status message content was last updated when using status_single_message.
 #status_message_sensors: mcu, ..., ...
 #	You can add temperature sensors, like the "mcu" sensor to be displayed in the status message. 
 #	Enter the names from your klipper config, separated by commas.

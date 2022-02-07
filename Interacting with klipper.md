@@ -52,7 +52,9 @@ An example command, to be sent from gcode or from a macro would be `RESPOND PREF
 - `tgnotify_photo` Captures a picture, sends a message with an alert configured by 'silent_status'. Works exactly the same as the simple notify command, but also takes a photo from the camera. It respects all the settings from the ```[camera]``` config section.  
 An example command, to be sent from gcode or from a macro would be `RESPOND PREFIX=tgnotify MSG=my_message` or `RESPOND PREFIX=tgnotify MSG="my message with spaces"` if you need spaces.
 - `tgnotify_status` Updates the status message with a line of your choice. You can use it to prevent unwanted message spam, and write any relevant information directly to the status message.  
-An example command, to be sent from gcode or from a macro would be `RESPOND PREFIX=tgnotify_status MSG=my_message` or `RESPOND PREFIX=tgnotify MSG="my message with spaces"`. You can get inspiration from Command_templates.md in the klipper documentation for jinja2 templates. This notification type is completely silent and does not generate an additional message.
+An example command, to be sent from gcode or from a macro would be  
+`RESPOND PREFIX=tgnotify_status MSG=my_message` or `RESPOND PREFIX=tgnotify_status MSG="my message with spaces"`.  
+You can get inspiration from Command_templates.md in the klipper documentation for jinja2 templates. This notification type is completely silent and does not generate an additional message.
 - `M117` The default g-code for writing to displays in klipper. The bot automatically adds M117-type g-code to the status messages. 
 
 
