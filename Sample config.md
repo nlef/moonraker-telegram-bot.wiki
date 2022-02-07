@@ -40,6 +40,7 @@ chat_id: xxxxxxxxx
 #	This is the power device in moonraker, to which the lights of the printer/chamber are connected to.
 #	If you do not have lights/have no need to cycle them, skip this parameter.
 #	Default is to omit this.
+#	This can be a klipper output_pin or a macro as well. Refer to moonrakers "klipper_device" documentation.
 #power_device: power
 #	This is the power device in moonraker, to which the power of the printer slave boards are connected to.
 #	A typical usage scenario is to shutdown power to the MCUs, but not to disable the host on which klipper is running.
