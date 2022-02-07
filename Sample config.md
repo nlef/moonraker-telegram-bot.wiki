@@ -242,7 +242,7 @@ This section is responsible for different ui settings of the bot in telegram. Mo
 #	You can add heaters, like the extruder, or the bed to be displayed in the status message. 
 #	Enter the names from your klipper config, separated by commas.
 #	Default is not to display any additional heaters. 
-#status_message_temperature_fans
+#status_message_temperature_fans: your_fan, your_fan2
 #	You can add [temperature_fan]s, if you have them in the clipper config to be displayed in the status message. 
 #	Enter the names from your klipper config, separated by commas.
 #	Default is not to display any additional fans.
