@@ -85,6 +85,8 @@ host: http://localhost:8080/?action=stream
 #video_buffer_size: 2
 #	On most single-board computers the renderer does not manage to capture and process frames fast enough for a video.
 #	If you are getting shorter videos than you requested in video_duration and have free RAM, you can increse this value.
+#	Be careful - 1 uncompressed captured image weights about 6mb when in fullHD.
+#	OpenCV libraries have a limit of 2 GB, so please calculate your maximum available buffer from your fps and resolution.
 #light_control_timeout: 0
 #	When the bot toggles lights to take a picture, or record a video, most cameras need a couple of seconds to adjust to 
 #	the transition between full darkness and full brightness. This option tells the bot to wait n seconds, before
@@ -240,6 +242,10 @@ This section is responsible for different ui settings of the bot in telegram. Mo
 #	You can add heaters, like the extruder, or the bed to be displayed in the status message. 
 #	Enter the names from your klipper config, separated by commas.
 #	Default is not to display any additional heaters. 
+#status_message_temperature_fans
+#	You can add [temperature_fan]s, if you have them in the clipper config to be displayed in the status message. 
+#	Enter the names from your klipper config, separated by commas.
+#	Default is not to display any additional fans.
 #status_message_devices: light, psu
 #	You can add moonraker power devices to be displayed on the status message.
 #	Enter the names from your moonraker config, separated by commas.
