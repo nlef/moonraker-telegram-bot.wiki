@@ -49,8 +49,8 @@ These messages are ideal for low-importance notifications to the bot. You can co
 - `tgnotify` Sends a new message with/without an alert configured by 'silent_status'. 
 Intended usage is to send custom status updates to the bot, as "heating done".  
 An example command, to be sent from gcode or from a macro would be `RESPOND PREFIX=tgnotify MSG=my_message` or `RESPOND PREFIX=tgnotify MSG="my message with spaces"` if you need spaces.
-- `tgnotify_photo` Captures a picture, sends a message with an alert configured by 'silent_status'. Works exactly the same as the simple notify command, but also takes a photo from the camera. It respects all the settings from the ```[camera]``` config section.  
-An example command, to be sent from gcode or from a macro would be `RESPOND PREFIX=tgnotify MSG=my_message` or `RESPOND PREFIX=tgnotify MSG="my message with spaces"` if you need spaces.
+- `tgnotify_photo` Captures a picture, sends a message with an alert configured by 'silent_status'. Works exactly the same as the simple notify command, but also takes a photo from the camera. It respects all the settings from the ```[camera]``` config section. An example command, to be sent from gcode or from a macro would be  
+`RESPOND PREFIX=tgnotify_photo MSG=my_message` or `RESPOND PREFIX=tgnotify_photo MSG="my message with spaces"` if you need spaces.
 - `tgnotify_status` Updates the status message with a line of your choice. You can use it to prevent unwanted message spam, and write any relevant information directly to the status message.  
 An example command, to be sent from gcode or from a macro would be  
 `RESPOND PREFIX=tgnotify_status MSG=my_message` or `RESPOND PREFIX=tgnotify_status MSG="my message with spaces"`.  
