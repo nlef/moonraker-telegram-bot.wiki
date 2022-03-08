@@ -32,6 +32,7 @@ Example usage would be typing `/gcode G28 X Y` into the chat.
 If you have set manual_mode in [[timelapse]](config_sample.md#timelapse), you can use command to manage timelapse capturing by the bot.
 Following commands are available:
 - `RESPOND PREFIX=timelapse MSG=photo` Used to capture a single timelapse frame. Can be used with automated mode as well, but might lead to undesired results.
+- `RESPOND PREFIX=timelapse MSG=photo_and_gcode` Used to capture a single timelapse frame. Runs the command specified in the config in the "after_photo_gcode" parameter in the `[timelapse]` section after the photo is taken.
 - `RESPOND PREFIX=timelapse MSG=start` Marks the beginning of the timelapse capture. Useful, if you want to skip some time before you start the recodring.
 - `RESPOND PREFIX=timelapse MSG=stop` Marks the end of the timelapse capture. You can only run "create" after this command. Useful if you want to skip something at the end of the print, like bed extension, or purge operations. 
 - `RESPOND PREFIX=timelapse MSG=pause` Pauses the automatic capturing. Useful, if you have to run service operations, like switching filament, or if you do not want automated lapse features to run for a reason.

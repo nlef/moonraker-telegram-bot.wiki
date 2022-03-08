@@ -180,6 +180,9 @@ You can override these parameters with [runtime settings](interacting_with_klipp
 #manual_mode: false
 #	If True, only commands from gcode will manage timelapse.
 #	Default is false.
+#after_photo_gcode: 
+#	You can enter any macro or gcode to be run after the "photo_and_gcode" command.
+#	Default is not to run any gcode after the command.
 ```
 
 ## [telegram_ui]
@@ -223,6 +226,7 @@ This section is responsible for different ui settings of the bot in telegram. Mo
 #include_macros_in_command_list: true
 #	This enables in-chat autocomplete for macros. 
 #	Default is true. 
+#	Telegram can not handle autocompletion for commands longer than 32 symbols. Macro names which exceed this length will not get autocompleted.
 #disabled_macros: macro1, macro2
 # 	If you have macros displayed in the auto-complete list, you may want to hide specific ones.
 #	Default is not to hide any macros.

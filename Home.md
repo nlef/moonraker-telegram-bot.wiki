@@ -18,6 +18,7 @@
 - Sampling of photos/videos on request at any time
 - Pause, Cancel, Resume
 - Emergency stop
+- Upload g-code files to the chat to print them
 
 
 ## Sample commands available
