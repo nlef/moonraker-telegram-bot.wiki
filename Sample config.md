@@ -62,9 +62,10 @@ chat_id: xxxxxxxxx
 #	This enables extensive logging. Only use it for debugging/troubleshooting.
 #	Default is to omit this/false.
 #	This value should be boolean.
-#log_path: /klipper_logs
-#	You can change the path for the logfiles. The default behaviour is to place them under /klipper_logs.
-#	You can choose another location, if needed.
+#upload_path: myfolder/mysubfolder
+#	This determines, to which folder the bot will upload the gcodes sent to it. 
+#	Default is to use the base gcode folder.
+#	Any path entered is relative from the klippers gcode folder.
 #	This value is not validated automatically.
 ```
 
@@ -269,11 +270,15 @@ This section is responsible for different ui settings of the bot in telegram. Mo
 #	Default is true. 
 #	Telegram can not handle autocompletion for commands longer than 32 symbols. Macro names which exceed this length will not get autocompleted.
 #	This value should be boolean.
-#disabled_macros: macro1, macro2
+#hidden_macros: macro1, macro2
 # 	If you have macros displayed in the auto-complete list, you may want to hide specific ones.
 #	Default is not to hide any macros.
 #	This value is not validated automatically.
-#show_hidden_macros: false
+#hidden_bot_commands: bot_restart, cancel, video
+#	You may want to hide specific commands of the bot from the auto-complete list.
+#	Default is not to hide any commands.
+#	This value is not validated automatically.
+#show_private_macros: false
 #	You can decide to show service macros prefaced with a "_" in the autocomplete list.
 #	Default is to hide and not autocomplete these macros.
 #	This value should be boolean.
@@ -298,7 +303,7 @@ This section is responsible for different ui settings of the bot in telegram. Mo
 #	Default is not to display any additional heaters. 
 #	This value is not validated automatically.
 #status_message_heater_fans: your_fan, your_fan2
-#	You can add [heater_fan]s, if you have them in the clipper config to be displayed in the status message. 
+#	You can add [heater_fan]s and [fan] if you have them in the clipper config to be displayed in the status message. 
 #	Enter the names from your klipper config, separated by commas.
 #	Default is not to display any additional fans.
 #	This value is not validated automatically.
