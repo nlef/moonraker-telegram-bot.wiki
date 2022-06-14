@@ -248,9 +248,15 @@ This section is responsible for different ui settings of the bot in telegram. Mo
 #	with the "/shutdown" command.
 #	Default is true.
 #	This value should be boolean.
+#progress_update_message: true
+#	Every time status gets updated, a notification message is sent, that the progress status has been updated.
+#	It gets deleted after the next status update is triggered. Setting it to false will not send notifications on progress updates.
+#	Default is true.
+#	This value should be boolean.	
 #silent_progress: false
-#	Every time status gets updated, a notification message is sent. It gets deleted after the next status update is triggered.
-#	Sadly the bot API does not permit sending "grey" completely silent messages. There is no way to work around that. 
+#	If progress_update_message is set to true, setting this to "true" sends the printer status change without an alert. 
+#	You still get a "red" notification. Sadly the bot API does not permit sending "grey" completely silent messages. 
+#	There is no way to work around that. 
 #	Default is false.
 #	This value should be boolean.
 #silent_commands: false
