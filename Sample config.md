@@ -26,9 +26,11 @@ server: localhost
 bot_token: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 #	This is the bot token. Please keep it safe and do not post it online.
 #	Only the chat with the correct chat_id can send/receive commands to/from the bot.
+#	Alternatively can be stored in a file. See [secrets] section.
 #	This value is not validated automatically.
 chat_id: xxxxxxxxx
 #	This is the ID of the chat, where the bot is supposed to be able to send updates to. 
+#	Alternatively can be stored in a file. See [secrets] section.
 #	This value should be an integer.
 #api_url: https://api.telegram.org/bot
 #	If you need it, you can specify a custom url for the telegram API.
@@ -39,12 +41,15 @@ chat_id: xxxxxxxxx
 #user: root
 #	If you have moonraker authorization enabled, you can enter the user and password here.
 #	My advice is to not expose your printer to the internet, but I am not your mother.
+#	Alternatively can be stored in a file. See [secrets] section.
 #	This value is not validated automatically.
 #password: qwerty
 #	The password is stored in plain text.
+#	Alternatively can be stored in a file. See [secrets] section.
 #	This value is not validated automatically.
 #api_token: 86c4841ec730415da0a66064ceeaa99c
 #	As an alternative to the password you can use a token.
+#	Alternatively can be stored in a file. See [secrets] section.
 #	This value is not validated automatically.
 #light_device: leds
 #	This is the power device in moonraker, to which the lights of the printer/chamber are connected to.
@@ -121,6 +126,31 @@ host: http://localhost:8080/?action=stream
 #	Default is "high"
 ```
 
+## [secrets]
+
+This section is responsible for the location of the file with credentials.
+May be useful if you want to autoupload your config somewhere and do not want to remove the credentials manually beforehand.
+This section is optional. 
+
+```
+#[secrets]
+#secrets_path: /home/pi/klipper_config/secrets.conf
+#	Set the full path to your secrets.conf here. Secrets.conf needs to be readable for the user under which the bot is running.
+#	This value is not validated automatically.
+```
+
+The secrets file can contain the following lines:
+```
+#bot_token:
+#chat_id:
+#user:
+#password:
+#api_token:
+```
+They are documented in the [bot] section
+When the secrets section is enabled, "normal" config entries are ignored. 
+
+
 ## [progress_notification]
 
 This section is responsible for the notification on printing progress updates. This entire section is optional.
@@ -167,9 +197,9 @@ You can override these parameters with [runtime settings](interacting_with_klipp
 
 ```
 [timelapse]
-#basedir: /tmp/timelapse
+#basedir: ~/moonraker-telegram-bot-timelapse
 #	This sets the folder, where to save timelapse pictures and the resulting video. 
-#	Default is '/tmp/timelapse', but you can set it to any catalog, which the bot 
+#	Default is '~/moonraker-telegram-bot-timelapse', but you can set it to any catalog, which the bot 
 #	has rights to write to. Might be useful for saving the sd cards life by writing to external storage.
 #	This value is not validated automatically.
 #copy_finished_timelapse_dir: /home/pi/timelapse/finished
@@ -248,10 +278,10 @@ This section is responsible for different ui settings of the bot in telegram. Mo
 #	with the "/shutdown" command.
 #	Default is true.
 #	This value should be boolean.
-#progress_update_message: true
+#progress_update_message: false
 #	Every time status gets updated, a notification message is sent, that the progress status has been updated.
 #	It gets deleted after the next status update is triggered. Setting it to false will not send notifications on progress updates.
-#	Default is true.
+#	Default is false.
 #	This value should be boolean.	
 #silent_progress: false
 #	If progress_update_message is set to true, setting this to "true" sends the printer status change without an alert. 
@@ -288,50 +318,45 @@ This section is responsible for different ui settings of the bot in telegram. Mo
 #	You can decide to show service macros prefaced with a "_" in the autocomplete list.
 #	Default is to hide and not autocomplete these macros.
 #	This value should be boolean.
-#status_message_content: progress, height, filament_length, filament_weight, print_duration, eta, finish_time, m117_status, tgnotify_status, last_update_time
+#status_message_m117_update: false
+#	If you want, you can trigger a status update on the m117 command.
+#	Default is not to trigger an update.
+#	This value should be boolean.
+```
+
+
+## [status_message_content]
+
+This section is responsible for the contents of the status message. Here you can define, what gets displayed in the message, that you receive when using the "/status" command.
+This section is optional
+This section will get expanded later.
+
+```
+#[status_message_content]
+#content: progress, height, filament_length, filament_weight, print_duration, eta, finish_time, m117_status, tgnotify_status, last_update_time
 #	This controls the content of the status message. You can choose to delete specific information not relevant to you.
 #	Most of those parameters are self-explanatory. m117_status leaves a line to display text from the M117 gcode.
 #	tgnotify_status is used to display custom information by sending the corresponding G-Code command, refer to interacting_with_klipper.md
 #	last_updated_time displays the time, when the status message content was last updated when using status_single_message.
 #	Allowed values: progress, height, filament_length, filament_weight, print_duration, eta, finish_time, m117_status, tgnotify_status, last_update_time
-#status_message_m117_update: false
-#	If you want, you can trigger a status update on the m117 command.
-#	Default is not to trigger an update.
-#	This value should be boolean.
-#status_message_sensors: mcu, ..., ...
+#sensors: mcu, ..., ...
 #	You can add temperature sensors, like the "mcu" sensor to be displayed in the status message. 
 #	Enter the names from your klipper config, separated by commas.
 #	Default is not to display any additional temperature sensors.
 #	This value is not validated automatically.
-#status_message_heaters: extruder, heater_bed
+#heaters: extruder, heater_bed
 #	You can add heaters, like the extruder, or the bed to be displayed in the status message. 
 #	Enter the names from your klipper config, separated by commas.
 #	Default is not to display any additional heaters. 
 #	This value is not validated automatically.
-#status_message_heater_fans: your_fan, your_fan2
-#	You can add [heater_fan]s and [fan] if you have them in the clipper config to be displayed in the status message. 
+#fans: your_fan, your_fan2
+#	You can add any fans you have in the clipper config to be displayed in the status message. 
 #	Enter the names from your klipper config, separated by commas.
 #	Default is not to display any additional fans.
 #	This value is not validated automatically.
-#status_message_controller_fans: your_fan, your_fan2
-#	You can add [controller_fan]s, if you have them in the clipper config to be displayed in the status message. 
-#	Enter the names from your klipper config, separated by commas.
-#	Default is not to display any additional fans.
-#	This value is not validated automatically.
-#status_message_temperature_fans: your_fan, your_fan2
-#	You can add [temperature_fan]s, if you have them in the clipper config to be displayed in the status message. 
-#	Enter the names from your klipper config, separated by commas.
-#	Default is not to display any additional fans.
-#	This value is not validated automatically.
-#status_message_generic_fans: your_fan, your_fan2
-#	You can add [geeneric_fan]s, if you have them in the clipper config to be displayed in the status message. 
-#	Enter the names from your klipper config, separated by commas.
-#	Default is not to display any additional fans.
-#	This value is not validated automatically.
-#status_message_devices: light, psu
+#moonraker_devices: light, psu
 #	You can add moonraker power devices to be displayed on the status message.
 #	Enter the names from your moonraker config, separated by commas.
 #	Default is not to display any additional devices. 
-# 	Currently only devices from the [bot] section are supported.
 #	This value is not validated automatically.
 ```
