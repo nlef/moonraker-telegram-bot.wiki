@@ -141,6 +141,7 @@ This section is optional.
 
 The secrets file can contain the following lines:
 ```
+[secrets] 
 #bot_token:
 #chat_id:
 #user:
