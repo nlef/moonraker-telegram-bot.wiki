@@ -184,6 +184,7 @@ You can override these parameters with [runtime settings](interacting_with_klipp
 #	When running multiple printers/a farm, you may want to aggregate all notifications from all printers in a group.
 #	You can enter group IDs here, to which notifications will be sent. No control from a group is possible.
 #	Only notifications are sent.
+#	Telegram group IDs are negative integers.
 #	This should be a list of integers.
 #group_only: false
 #	If you are using the group feature, you might want to disable individual notifications and use group notifications only.
