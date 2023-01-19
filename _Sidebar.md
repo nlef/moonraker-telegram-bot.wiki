@@ -1,4 +1,7 @@
 1. [[Overview|Home]]
+   - [[Features|Home#Features]]
+   - [[Sample commands|Home#Sample-commands-available]]
+   - [[Installation|Home#Installation]]
 2. [[Installation|Installation]]
 3. [[Sample config|Sample config]] 
    - [[Basic Parameters|Sample config#bot]]

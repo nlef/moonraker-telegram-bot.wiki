@@ -3,9 +3,9 @@
 [[img/overview.png]]
   
 ### Table of contents
-1. [[Features|#Features]]
-2. [[Sample commands|#Sample-commands-available]]
-3. [[Installation|#Installation]]
+1. [[Features|Home#Features]]
+2. [[Sample commands|Home#Sample-commands-available]]
+3. [[Installation|Home#Installation]]
 
 
 ## Features
@@ -50,3 +50,11 @@ Commands can be entered directly in chat, suggested by telegram hightlightning o
 ## Installation
 
 Please refer to the [[installation instructions|Installation]].
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+#### Afterword
+ This wiki is in part made possible by the [[gollum project|https://github.com/gollum/gollum/]]. 
+ 
