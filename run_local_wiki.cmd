@@ -1,0 +1,1 @@
+java -jar %GOLLUM_WAR% -S gollum %~dp0 --host 127.0.0.1 --base-path /wiki --lenient-tag-lookup

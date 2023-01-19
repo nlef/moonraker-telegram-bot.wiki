@@ -1,16 +1,17 @@
-1. [Overview](https://github.com/nlef/moonraker-telegram-bot/wiki)
-2. [Installation](https://github.com/nlef/moonraker-telegram-bot/wiki/installation)
-3. [Sample config](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config)
-   - [Basic parameters](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#bot)
-   - [Camera settings](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#camera)
-   - [Credentials/Secrets](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#secrets)
-   - [Print notifications](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#progress_notification)
-   - [Timelapsing](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#timelapse)
-   - [Telegram UI](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#telegram_ui)
-   - [Status message](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#status_message_content)
-4. [Interacting with klipper](https://github.com/nlef/moonraker-telegram-bot/wiki/Interacting-with-klipper)
-   - [G-Codes and Macros](https://github.com/nlef/moonraker-telegram-bot/wiki/Interacting-with-klipper#running-macros-from-the-chat-window)
-   - [Custom timelapsing](https://github.com/nlef/moonraker-telegram-bot/wiki/Interacting-with-klipper#controlling-timelapse-parameters-via-gcode)
-   - [Send chat messages from klipper](https://github.com/nlef/moonraker-telegram-bot/wiki/Interacting-with-klipper#send-custom-notifications-to-the-bot)
-   - [Runtime bot configuration](https://github.com/nlef/moonraker-telegram-bot/wiki/Interacting-with-klipper#runtime-lapse-and-notification-setting)
-5. [Ideas for macros](https://github.com/nlef/moonraker-telegram-bot/wiki/Ideas-for-macros)
+1. [[Overview|Home]]
+2. [[Installation|Installation]]
+3. [[Sample config|Sample config]] 
+   - [[Basic Parameters|Sample config#bot]]
+   - [[Camera settings|Sample config#camera]]
+   - [[Credentials/Secrets|Sample config#secrets]]
+   - [[Print notifications|Sample config#progress_notification]]
+   - [[Timelapse|Sample config#timelapse]]
+   - [[Telegram UI|Sample config#telegram_ui]] 
+   - [[Status message contents|Sample config#status_message_content]]
+4. [[Interacting with klipper|Interacting with klipper]]
+   - [[G-Codes and Macros|Interacting with klipper#Running macros from the chat window]]
+   - [[Custom timelapsing|Interacting with klipper#controlling-timelapse-parameters-via-gcode]]
+   - [[Chat messages from klipper|Interacting with klipper#send-custom-notifications-to-the-bot]]
+   - [[Runtime bot configuration|Interacting with klipper#runtime-lapse-and-notification-setting]]
+5. [[Ideas for macros|Ideas for macros]]
+   - [[Highlighting|Ideas for macros#Highlighting]]

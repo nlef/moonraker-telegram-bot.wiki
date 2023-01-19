@@ -3,6 +3,14 @@ This document is a reference on how to write useful macros to use with the bot t
 The macros in this document are formatted so that it is possible to cut-and-paste them into your config.
 
 # Advanced bot-oriented macro usage
+The segments in this file are formatted corresponding to the place, where they will be used.
+Macros, bot commands, as well as executables.
+
+### Table of contents
+- [[Highlighting|Ideas for macros#Highlighting]]
+
+
+
 
 ## Highlighting
 

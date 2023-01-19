@@ -39,7 +39,7 @@ Restart the bot with `sudo systemctl restart moonraker-telegram-bot`.
 
 You should get a response from the bot in chat, and base functionality should be accessible.
 If you are not getting any meaningful responses from the bot, or no response at all, you propably have made mistakes while installing it and have a corrupted installation, or the bot is not able to reach telegram servers.
-Try checking the logs in (default would be `~/klipper_logs/`) or do a clean reinstall. 
+Try checking the logs in (default would be `~/printer_data/logs`) or do a clean reinstall. 
 
 **After step 3 the bot should be running properly and respond to commands, as well as present you with buttons. You can restart the bot directly with /bot_restart after this for any config changes.**
 
@@ -75,8 +75,8 @@ gcode:
 You can then if you need later on access video parameters after its built and done with klipper macros. This might be useful for different automatisations.
 
 ### Step 5: Additional features 
-To enable the more advanced functions, you should check out the [sample config](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config) page. It contains a description of the new fresh functions available in the latest version of the bot, and how to use them.
+To enable the more advanced functions, you should check out the [[sample config|Sample config]] as well as [[interacting with klipper|Interacting with klipper]] pages. It contains a description of all currently functions available in the latest version of the bot, and how to use them.
 
-Another good place to get information from are the [interacting with klipper](https://github.com/nlef/moonraker-telegram-bot/wiki/Interacting-with-klipper) and [ideas for macros](https://github.com/nlef/moonraker-telegram-bot/wiki/Ideas-for-macros) files. They describe different ways and ideas how to use the bot together with klipper to get the maximum usability out of both.
+Another good place to get information is [[ideas for macros|Ideas for macros]] page. We have a small collection of useful macros to use with the bot there.
 
 If you have suggestions on usage scenarios, don't hesitate to drop us an issue with your usage example, we would love to see it and describe it in the documentation.

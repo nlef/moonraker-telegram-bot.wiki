@@ -3,9 +3,9 @@
 [[img/overview.png]]
   
 ### Table of contents
-1. [Features](#features)  
-2. [Sample commands](#sample-commands-available)  
-3. [Installation](#installation)  
+1. [[Features|#Features]]
+2. [[Sample commands|#Sample-commands-available]]
+3. [[Installation|#Installation]]
 
 
 ## Features
@@ -24,8 +24,8 @@
 ## Sample commands available
 
 This is a basic overview of different commands available "out of the box" after installation.
-To get an indepth overview over available functionality you can check out the [sample config](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config) page.  
-To get a better understanding on how to do useful stuff with the bot, see the [page on klipper interaction](https://github.com/nlef/moonraker-telegram-bot/wiki/Interacting-with-klipper) and for ideas on usage check out the [macro](https://github.com/nlef/moonraker-telegram-bot/wiki/Ideas-for-macros) page.
+To get an indepth overview over available functionality you can check out the [[sample config|Sample config]] page.  
+To get a better understanding on how to do useful stuff with the bot, see the [[page on klipper interaction|Interacting with klipper]] and for ideas on usage check out the [[macro|Ideas for macros]] page.
 Commands can be entered directly in chat, suggested by telegram hightlightning or placed as buttons.
 
 
@@ -49,4 +49,4 @@ Commands can be entered directly in chat, suggested by telegram hightlightning o
 
 ## Installation
 
-Please refer to the [installation instructions](https://github.com/nlef/moonraker-telegram-bot/wiki/installation).
+Please refer to the [[installation instructions|Installation]].

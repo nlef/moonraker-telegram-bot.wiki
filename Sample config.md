@@ -1,16 +1,17 @@
 This document is a reference for configuration options available in the moonraker-telegram-bot
 
+# Sample bot configuration
 The descriptions in this document are formatted so that it is possible to cut-and-paste them into a printer config file. See the installation document for information on setting up the bot and setting
 up an initial config file.
 
-# Sample bot configuration
-
 ### Table of contents
-- [Basic parameters](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#bot)
-- [Camera settings](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#camera)
-- [Print notifications](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#progress_notification)
-- [Timelapsing](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#progress_notification)
-- [Telegram UI](https://github.com/nlef/moonraker-telegram-bot/wiki/Sample-config#progress_notification)
+- [[Basic Parameters|#bot]]
+- [[Camera settings|#camera]]
+- [[Credentials/Secrets|#secrets]]
+- [[Print notifications|#progress_notification]]
+- [[Timelapse|#timelapse]]
+- [[Telegram UI|#telegram_ui]] 
+- [[Status message contents|#status_message_content]]
 
 ## [bot]
 
@@ -134,7 +135,7 @@ This section is optional.
 
 ```
 #[secrets]
-#secrets_path: /home/pi/klipper_config/secrets.conf
+#secrets_path: /home/pi/printer_data/config
 #	Set the full path to your secrets.conf here. Secrets.conf needs to be readable for the user under which the bot is running.
 #	This value is not validated automatically.
 ```
@@ -155,7 +156,7 @@ When the secrets section is enabled, "normal" config entries are ignored.
 ## [progress_notification]
 
 This section is responsible for the notification on printing progress updates. This entire section is optional.
-You can override these parameters with [runtime settings](interacting_with_klipper.md#Runtime lapse and notification setting)
+You can override these parameters with [[runtime settings by gcode|Interacting with klipper#runtime-lapse-and-notification-setting]].
 
 ```
 #[progress_notification]
@@ -195,7 +196,7 @@ You can override these parameters with [runtime settings](interacting_with_klipp
 ## [timelapse]
 
 This section is responsible for timelapse creation as well as file location for timelapse processing. This entire section is optional.
-You can override these parameters with [runtime settings](interacting_with_klipper.md#Runtime lapse and notification setting)
+You can override these parameters with [[runtime settings by gcode|Interacting with klipper#runtime-lapse-and-notification-setting]].
 
 ```
 [timelapse]
@@ -338,7 +339,7 @@ This section will get expanded later.
 #content: progress, height, filament_length, filament_weight, print_duration, eta, finish_time, m117_status, tgnotify_status, last_update_time
 #	This controls the content of the status message. You can choose to delete specific information not relevant to you.
 #	Most of those parameters are self-explanatory. m117_status leaves a line to display text from the M117 gcode.
-#	tgnotify_status is used to display custom information by sending the corresponding G-Code command, refer to interacting_with_klipper.md
+#	tgnotify_status is used to display custom information by sending the corresponding G-Code command, refer to interacting with klipper.md
 #	last_updated_time displays the time, when the status message content was last updated when using status_single_message.
 #	Allowed values: progress, height, filament_length, filament_weight, print_duration, eta, finish_time, m117_status, tgnotify_status, last_update_time
 #sensors: mcu, ..., ...
