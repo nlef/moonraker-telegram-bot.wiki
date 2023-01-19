@@ -7,10 +7,12 @@ This document is a reference for available interactions between klipper and moon
 The commands in this document are formatted so that it is possible to cut-and-paste them into the console or into your macros.
 
 ### Table of contents
-- [[G-Codes and Macros|Interacting with klipper#Running macros from the chat window]]
+- [[G-Codes and Macros|Interacting with klipper#running-macros-from-the-chat-window]]
 - [[Custom timelapsing|Interacting with klipper#controlling-timelapse-parameters-via-gcode]]
 - [[Chat messages from klipper|Interacting with klipper#send-custom-notifications-to-the-bot]]
+- [[Formatting telegram messages|Interacting with klipper#formatting-messages]]
 - [[Runtime bot configuration|Interacting with klipper#runtime-lapse-and-notification-setting]]
+- [[Sending arbitrary files|Interacting with klipper#sending-arbitrary-files-by-gcode]]
 
 
 ## Running macros from the chat window
@@ -41,9 +43,9 @@ Following commands are available:
 
 ## Send custom notifications to the bot. 
 You can use RESPOND-type commands to send custom messages to the bot.
-You have two types of messages:
+You have three types of messages:
 
-**1. Notifify-Messages**
+**1. Notify-Messages**
 These messages are ideal for low-importance notifications to the bot. You can configure them not to trigger notification sound on your telegram clients. 
 
 - `tgnotify` Sends a new message with/without an alert configured by 'silent_status'. 
@@ -64,7 +66,47 @@ These messages are used for high-priority alerts to the bot. They always trigger
 - `tgalarm` Sends a message with an alert. You get a "red" notification with sound or vibration.
 An example command, to be sent from gcode or from a macro would be `RESPOND PREFIX=tgalarm MSG=my_message` or `RESPOND PREFIX=tgalarm MSG="my message with spaces"` if you need spaces.
 - `tgalarm_photo` Captures a picture, sends a message with an alert. You get a "red" notification with sound or vibration.
-Works exactly the same as the simple alarm command, but also takes a photo from the camera. It respects all the settings from the ```[camera]``` config section.
+Works exactly the same as the simple alarm command, but also takes a photo from the camera. It respects all the settings from the ```[camera]``` config section.  
+
+
+**3. Keyboards**
+You can send a message with buttons similar to how the confirmation dialogs look like. 
+These messages respect the configuration of `silent_commands`.
+An example command looks like this: `RESPOND PREFIX=tgcustom_keyboard MSG="message='',buttons=[{name='', command=''}]"`
+Sadly, due to how jinja/klipper works, you can not send this directly. You first have to assign this to a temporary variable.  
+We are working on something nicer, but since this is a one-time thing to do in your config, it should not bother too much.
+```
+{% set bot_msg = "message='Action to do:', buttons=[{name='Eject', command='_FILAMENT_EJECT_SELECTION'},{name='Change', command='_FILAMENT_CHANGE_SELECTION'},{name='Insert',command='_FILAMENT_INSERT_SELECTION'},{name='Cancel',command='delete'}]" %}
+RESPOND PREFIX=tgcustom_keyboard MSG="{bot_msg}"
+```
+This command will generate the following message:
+[[img/buttons.png]]  
+All buttons will be added from left to right, in one row. The buttons can have any name, and can execute commands, in this case macros. Commands like "ACCEPT", "ADJUST", obviously work as well. `command='delete'` deletes the message, and helps cleaning up multiple-message-workflows.  
+You can also have a multiple-row message, by using a list for every row:
+```
+	{% set bot_msg = "message='Nuclear launch codes', buttons=[[{name='1', command='1'},{name='2', command='2'},{name='3', command='3'},{name='4', command='4'}],[{name='A', command='A'},{name='B', command='B'},{name='C', command='C'},{name='D', command='D'}],[{name='Cancel launch', command='Cancel'}]]" %}
+	RESPOND PREFIX=tgcustom_keyboard MSG="{bot_msg}"
+```
+[[img/buttons2.png]]  
+
+We suggest using those messages to automate pause, resume and service workflows. 
+Examples will follow in the [[Ideas for macros|Ideas for macros]] document.
+
+
+## Formatting messages
+All configurable messages (status, command, keyboard etc.) support some of the html formatting. 
+Valid formatting tags are:
+`<b></b>` for <b>bold</b>,  
+`<u></u>` for <u>underlined</u>,  
+`<i></i>` for  <i>cursive</i>,  
+`<tg-spoiler></tg-spoiler>` for telegram spoilers,  
+`<del></del>` for <del>strikethrough</del>,  
+`<pre></pre>` doubles as `codeblock` and also forces a new line,
+`<a href='http://www.example.com/'>inline URL</a>` can be used to insert links. Make sure you use single quotes.
+
+An example message using bold formatting looks the following way:  
+`RESPOND PREFIX=tgnotify MSG=my_message with <b>bold text</b>`
+
 
 
 ## Runtime lapse and notification setting
@@ -77,3 +119,29 @@ Parameters for the timelapse give you the option to control settings similarly t
 Parameters for the notifications give you the option to control settings similarly to the [[progress_notification|sample config#progress_notification]] config section:  
 `RESPOND PREFIX=set_notify_params MSG="percent=5 height=0.24 time=65"`  
 This run-time setting behaves similarly to klipper - the requested parameters remain consistent until the next restart of the bot.
+
+## Sending arbitrary files by gcode
+
+If you want to cut and process videos yourself, and upload them later, or if you want to [[automate resonance testing|Ideas for macros#Automating-resonance-testing]], or if you have some other obscure usecase we are not aware of, you can use the following gcodes to send an image, video or file:  
+**Don't forget, that there is a 50mb filesize limit and 10mb limit per image for bots in telegram.**  
+You can use absolute or relative paths. Relative paths work from the location, where the bot is installed.
+In case us used KIAUH for installation, that will be `home/pi/moonraker-telegram-bot/bot`.
+
+Sending an image:
+`RESPOND PREFIX=tg_send_image MSG="path='/home/pi/hat.png', message='A man bought this hat and it fits him nicely' "`
+This tries to send the image written in `path=`, with the `message=`. Message is optional.  
+Alternatively, you can send multiple images as an album, by using the following syntaxis:  
+`RESPOND PREFIX=tg_send_image MSG="path=['/home/pi/hat.png', '/home/pi/his_other_hat.png'], message='Album of hats' "`
+
+
+Sending a video:
+`RESPOND PREFIX=tg_send_video MSG="path='/home/pi/3M-54.mp4', message='Calibration complete!' "`
+This tries to send the video written in `path=`, with the `message=`. Message is optional.
+Alternatively, you can send multiple videos as an album, by using the following syntaxis:
+`RESPOND PREFIX=tg_send_video MSG="path=['/home/pi/3M-54.mp4', '/home/pi/3M-54.1.mp4'], message='Calibration album complete!' "`
+
+Sending a file:
+`RESPOND PREFIX=tg_send_file MSG="path='/home/pi/data.zip', message='Upload finished' "`
+This tries to send the file written in `path=`, with the `message=`. Message is optional.
+Alternatively, you can send multiple files as an album, by using the following syntaxis:
+`RESPOND PREFIX=tg_send_file MSG="path=['/home/pi/data_1.zip', '/home/pi/data_2.zip'], message='Upload finished' "`

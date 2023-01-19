@@ -5,13 +5,13 @@ The descriptions in this document are formatted so that it is possible to cut-an
 up an initial config file.
 
 ### Table of contents
-- [[Basic Parameters|#bot]]
-- [[Camera settings|#camera]]
-- [[Credentials/Secrets|#secrets]]
-- [[Print notifications|#progress_notification]]
-- [[Timelapse|#timelapse]]
-- [[Telegram UI|#telegram_ui]] 
-- [[Status message contents|#status_message_content]]
+- [[Basic Parameters|Sample config#bot]]
+- [[Camera settings|Sample config#camera]]
+- [[Credentials/Secrets|Sample config#secrets]]
+- [[Print notifications|Sample config#progress_notification]]
+- [[Timelapse|Sample config#timelapse]]
+- [[Telegram UI|Sample config#telegram_ui]] 
+- [[Status message contents|Sample config#status_message_content]]
 
 ## [bot]
 
