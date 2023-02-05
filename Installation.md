@@ -26,7 +26,7 @@ After cloning is done, run the install script:
 ```
 
 The script will ask for config file location. We recommend to place it in the same catalog, where the klipper config files are located for ease of access and backup.
-The bot will create a base minimal config named `telegram.conf`.
+The bot will create a base minimal config named `telegram.conf`.  
 
 
 
@@ -43,8 +43,12 @@ Try checking the logs in (default would be `~/printer_data/logs`) or do a clean 
 
 **After step 3 the bot should be running properly and respond to commands, as well as present you with buttons. You can restart the bot directly with /bot_restart after this for any config changes.**
 
+### Step 4: Add [respond] section to your klipper
+Most of the features like sending notifications, or generating keyboards require the [[respond]](https://github.com/Klipper3d/klipper/blob/master/docs/Config_Reference.md#respond) section to work.
+Simply add `[respond]` anywhere in your configuration. 
 
-### Step 4: Add the bot to the moonraker update manager
+
+### Step 5: Add the bot to the moonraker update manager
 Mainsail and Fluidd both support checking for updates as well as updating installed klipper components. If you regularly update klipper and moonraker, you should keep the bot updated as well. 
 
 Paste this to the moonraker config and restart moonraker.
@@ -60,7 +64,7 @@ install_script: scripts/install.sh
 
 If you need more information on the process, you can check it out in detail on [moonraker update manager page](https://moonraker.readthedocs.io/en/latest/configuration/#update_manager).
 
-### Step 5 (optional): Include the macro to store lapse variables
+### Step 6 (optional): Include the macro to store lapse variables
 If you intend on using the timelapse module to make timelapse videos, you should add a macro to store finished lapse parameters. 
 
 Simply paste this little macro to any place in your klipper configuration:
@@ -74,7 +78,7 @@ gcode:
 ```
 You can then if you need later on access video parameters after its built and done with klipper macros. This might be useful for different automatisations.
 
-### Step 5: Additional features 
+### Step 7: Additional features 
 To enable the more advanced functions, you should check out the [[sample config|Sample config]] as well as [[interacting with klipper|Interacting with klipper]] pages. It contains a description of all currently functions available in the latest version of the bot, and how to use them.
 
 Another good place to get information is [[ideas for macros|Ideas for macros]] page. We have a small collection of useful macros to use with the bot there.
