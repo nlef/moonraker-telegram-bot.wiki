@@ -48,6 +48,8 @@ What happens next is very simple - after the extruder has reached the desired te
 
 Telegram automatically highlights things it considers commands for a bot, if the message starts with "/" and does not have spaces. This means, that sending `/FILAMENT_INSERT` produces a clickable shortcut in the chat, which only requires clicking on it, to send the command. 
 
+Test änderung
+
 This means, that as soon as we have received the message and inserted the filament, we can then press the "/FILAMENT_INSERT" in the chat, to run the macro with that name, which in turn extrudes the desired amount of plastic and powers down the extruder.
 
 [[img/highlighting2.png]]
