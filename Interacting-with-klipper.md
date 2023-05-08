@@ -80,6 +80,7 @@ We are working on something nicer, but since this is a one-time thing to do in y
 RESPOND PREFIX=tgcustom_keyboard MSG="{bot_msg}"
 ```
 This command will generate the following message:
+
 [[img/buttons.png]]  
 All buttons will be added from left to right, in one row. The buttons can have any name, and can execute commands, in this case macros. Commands like "ACCEPT", "ADJUST", obviously work as well. `command='delete'` deletes the message, and helps cleaning up multiple-message-workflows.  
 You can also have a multiple-row message, by using a list for every row:
