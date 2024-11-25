@@ -100,7 +100,7 @@ host: http://localhost:8080/?action=stream
 #   This parameter selects what method to use to process the videostream.
 #   The default value is mjpeg.
 #   Allowed values: opencv, ffmpeg or mjpeg.
-#   Detailed explanation on camera types 
+#   Detailed explanation on camera types can be found in the camera modes wiki page.
 #host_snapshot: http://localhost:8080/?action=snapshot
 #   When you use mjpeg as type, this is needed to fetch pictures from the camera. 
 #   The default is generated from the host address, replacing stream with snapshot. 
