@@ -1,30 +1,29 @@
-This document is a reference on how to write useful macros to use with the bot to get the most out of available functionality. 
+# Advanced bot-oriented macro usage
 
+This document is a reference on how to write useful macros to use with the bot to get the most out of available functionality.
 The macros in this document are formatted so that it is possible to cut-and-paste them into your config.
 
-# Advanced bot-oriented macro usage
 The segments in this file are formatted corresponding to the place, where they will be used.
 Macros, bot commands, as well as executables.
 
-### Table of contents
+## Table of contents
+
 - [[Highlighting|Ideas for macros#Highlighting]]
 - [[Automating resonance testing|Ideas for macros#automating-resonance-testing]]
 - [[Head movements for timelapsing|Ideas for macros#head-movements-for-timelapsing]]
 
-
-
 ## Highlighting
 
-Let's imagine, that you regularly change filament. 
+Let's imagine, that you regularly change filament.
 You propably have macros to insert and extract filament.
 
-To insert filament, you usually preheat your extruder to some temperature, which is hot enough to push filament through, load the filament, and then extrude some amoount of plastic. 
+To insert filament, you usually preheat your extruder to some temperature, which is hot enough to push filament through, load the filament, and then extrude some amoount of plastic.
 
 We can somewhat improve the workflow and create a shortcut for the second part.
 
 Here are the macros we are going to use:
 
-```
+```jinja2
 [gcode_macro FILAMENT_INSERT_PREHEAT]
 gcode:
 	M109 S250
@@ -46,15 +45,13 @@ What happens next is very simple - after the extruder has reached the desired te
 
 [[img/highlighting1.png]]
 
-Telegram automatically highlights things it considers commands for a bot, if the message starts with "/" and does not have spaces. This means, that sending `/FILAMENT_INSERT` produces a clickable shortcut in the chat, which only requires clicking on it, to send the command. 
-
-Test änderung
+Telegram automatically highlights things it considers commands for a bot, if the message starts with "/" and does not have spaces. This means, that sending `/FILAMENT_INSERT` produces a clickable shortcut in the chat, which only requires clicking on it, to send the command.
 
 This means, that as soon as we have received the message and inserted the filament, we can then press the "/FILAMENT_INSERT" in the chat, to run the macro with that name, which in turn extrudes the desired amount of plastic and powers down the extruder.
 
 [[img/highlighting2.png]]
 
-This method works for any macro/multiple macros you wish to run. 
+This method works for any macro/multiple macros you wish to run.
 
 ## Automating resonance testing
 
@@ -64,7 +61,8 @@ Using the [[ability to send images|Interacting with klipper#sending-arbitrary-fi
 In addition to klipper and the bot, you will need the [[G-Code Shell Command Extension|https://github.com/th33xitus/kiauh/blob/master/docs/gcode_shell_command.md]]. This permits executing shell commands, which is needed to execute the corresponding klipper python script for data processing.
 
 Following g-codes (feel free to adjust them to your needs) have to be present in klipper:
-```
+
+```jinja2
 [gcode_macro measure_resonances]
 gcode:
 	{% set HZ_PER_SEC = params.HZ_PER_SEC|default(1)|float %} #Parse parameters
@@ -89,11 +87,12 @@ verbose: True
 ```
 
 The `{% set %}` blocks are there for user comfort in the web interface. If you use fluid, it recognizes such variables as input fields, so that you can run the shaper with different settings, similar how the stock built-in gcode would work.
-It also permits calling the macro with parameters from the bots keyboard, should you desire. 
+It also permits calling the macro with parameters from the bots keyboard, should you so desire.
 
 Shaper_calibrate.sh is located in the printer_data directory, and contains the following code:
 (Don't forget to `chmod +x` if you are creating it yourself. )
-```
+
+```bash
 #! /bin/bash
 OUTPUT_FOLDER=logs/resonances
 PRINTER_DATA=home/pi/printer_data
@@ -122,8 +121,8 @@ else
 fi
 ```
 
-
 This contraption works in the following way:
+
 1. The macro is called with the desired parameters, homes the axes if needed, and proceeds with standard acceleration testing on both axes.
 2. The macro calls the execution of the shell script, which runs klippers python program for each csv file generated. It deletes the csvs afterwards to prevent confusion when running multiple tests one after the other. Output images are placed in a subfolder in the logs folder, so that you can access them easily via the webinterface, if that is needed.
 3. The macro finishes by sending both files to your telegram bot. In addition to being easily accessible, the bot can now act as your reasonance measurement archive, by searching for your message attached to the picture.
@@ -131,12 +130,9 @@ This contraption works in the following way:
 
 [[img/resonances.png]]  
 Have fun and let us know if you can invent some other nifty usages!  
+
 ## Head movements for timelapsing
+
 The timelapse module does a great job at adding a timelapse to every print without any additional overhead.
 However, if you want to optimize your prints towars pretty timelapses, that is also an option.
 Our good friend [CODeRUS](https://github.com/CODeRUS) agreed for us to share his work here.
-
-
-
-
-
