@@ -203,12 +203,12 @@ You can override these parameters with [[runtime settings by gcode|Interacting w
 #   This type of notifications continues, even when the print is paused. So if your printer triggers a pause, for example 
 #   caused by filament runout, you will still get notifications regularly, until the print is completed/canceled.  
 #   This value should be an integer >=0.
-#groups: group_id_1, group_id_2
+#groups: group_id_1, group_id_2, group_id_3:thread_id
 #   When running multiple printers/a farm, you may want to aggregate all notifications from all printers in a group.
+#   You can also use threads inside the group. Fastest way to get group/thread ids is to copy a link to a message inside a thread.
 #   You can enter group IDs here, to which notifications will be sent. No control from a group is possible.
-#   Only notifications are sent.
-#   Telegram group IDs are negative integers.
-#   This should be a list of integers.
+#   Bots send start/status print updates, errors, messages from Interacting-with-klipper#send-custom-notifications-to-the-bot to the group.
+#   Telegram group IDs are negative integers. Thread IDs are short integers.
 #group_only: false
 #   If you are using the group feature, you might want to disable individual notifications and use group notifications only.
 #   Set this to true to disable individual notifications in individual chats.
@@ -247,10 +247,10 @@ You can override these parameters with [[runtime settings by gcode|Interacting w
 #   This is the target fps of the created video. The larger this number, the "faster" the timelapse will be.
 #   15 fps equals 15 images per second lapsing. The default is 15 fps.
 #   This value should be an integer >0.
-#limit_fps: 15
-#   This is the target fps of the created video. The larger this number, the "faster" the timelapse will be.
-#   15 fps equals 15 images per second lapsing. The default is 15 fps.
-#   This value should be an integer >0.
+#limit_fps: false
+#   If a video for a targeted max_lapse_duration will have larger fps than target_fps, frames will get dropped to match target_fps
+#   The default is to omit this and not to drop any frames.
+#   This value should be boolean.
 #min_lapse_duration: 0
 #   On short prints, or with limited lapse pictures available, the lapse often gets to short to meaningfully display
 #   the printing progress. You can specify the desired minimum duration of the created timelapse 
@@ -275,7 +275,7 @@ You can override these parameters with [[runtime settings by gcode|Interacting w
 #send_finished_lapse: true
 #   If you want to build the lapse, but do not want to send it, set this to false. Default is true.
 #   This value should be boolean.
-save_lapse_photos_as_images: false
+#save_lapse_photos_as_images: false
 #   When using opencv as camera type settings, images are normally stored as raw objects.
 #   If you still need the physical pictures on disk for whatever reason, you can toggle this to true.
 #   This value should be boolean.
@@ -306,11 +306,10 @@ This section is responsible for different ui settings of the bot in telegram. Mo
 #   Add or replace default bot commands with "/%macro_name%. The macro listed in this section
 #   should be defined in klipper config files, in UPPERCASE. Maximum macro name length is 54 chars.
 #   This value is not validated automatically.
-#require_confirmation_macro: true
-#   This parameter makes the bot confirm, if you want to run a macro, similar to the check which happens 
-#   with the "/shutdown" command.
-#   Default is true.
-#   This value should be boolean.
+#require_confirmation:
+#   This list contains commands (or macros) which will trigger an additional confirmation in chat before executing.
+#   You can either list specific g-codes, macros and bot commands, or use meta-groups "gcodes", "macros", "commands" to list all types respectively. 
+#   Default is "logs, logs_upload, shutdown, restart, cancel, fw_restart, emergency, reboot, power, bot_restart".
 #progress_update_message: false
 #   Every time status gets updated, a notification message is sent, that the progress status has been updated.
 #   It gets deleted after the next status update is triggered. Setting it to false will not send notifications on progress updates.
