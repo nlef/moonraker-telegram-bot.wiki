@@ -354,6 +354,13 @@ This section is responsible for different ui settings of the bot in telegram. Mo
 #   If you want, you can trigger a status update on the m117 command.
 #   Default is not to trigger an update.
 #   This value should be boolean.
+#pin_status_single_message: true
+#   Default is to pin status message
+#send_greeting_message: true
+#   Send greetings message with bot commands list (containing macros)
+#status_update_button: true
+#   Add update button to status message
+
 ```
 
 ## [status_message_content]
