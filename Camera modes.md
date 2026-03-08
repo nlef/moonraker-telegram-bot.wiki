@@ -27,6 +27,10 @@ This camera type uses ffmpeg to fetch the pictures.
 Compared to opencv, this type of installation is lighter, but it incurs an additional delay of multiple seconds on the stream, compared to what is happening in real time.
 The main advantage is the fact that the relatively heavy opencv library is not used, and so it and all its dependencies don't have to be installed.
 
+## Type: raw_stream
+Special camera type for recording video by stream-copying directly from the source using ffmpeg (`-c:v copy`) with no re-encoding. Ideal for RTSP or native H264 streams. Flip/rotate only applies to photos; for video transforms use `type=ffmpeg` camera type.
+
+
 ## Video assembly
 
 For all camera types the video assembly is done via ffmpeg.

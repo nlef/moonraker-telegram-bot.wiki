@@ -99,7 +99,7 @@ host: http://localhost:8080/?action=stream
 #type: mjpeg
 #   This parameter selects what method to use to process the videostream.
 #   The default value is mjpeg.
-#   Allowed values: opencv, ffmpeg or mjpeg.
+#   Allowed values: opencv, ffmpeg, mjpeg, raw_stream.
 #   Detailed explanation on camera types can be found in the camera modes wiki page.
 #host_snapshot: http://localhost:8080/?action=snapshot
 #   When you use mjpeg as type, this is needed to fetch pictures from the camera. 
@@ -355,12 +355,17 @@ This section is responsible for different ui settings of the bot in telegram. Mo
 #   Default is not to trigger an update.
 #   This value should be boolean.
 #pin_status_single_message: true
-#   Default is to pin status message
+#   For convenience, a status message with information about the current print is pinned in the chat.
+#   Default is to pin status message of the last print.
 #send_greeting_message: true
 #   Send greetings message with bot commands list (containing macros)
+#   Default is to send greetings message
 #status_update_button: true
-#   Add update button to status message
-
+#   Add update button to status message. No need to call `status` command.
+#   Default is true.
+#send_reply_keyboard: true
+#   If you want to disable reply keyboard at the bottom of the chat set this param to false. Otherwise new reply keyboard on every bot start.
+#   Default is true.
 ```
 
 ## [status_message_content]
